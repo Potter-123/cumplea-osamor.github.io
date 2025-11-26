@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Contenedor */
+.container {
+    text-align: center;
+    margin-top: 60px;
+}
+
+/* Caja */
+.box {
+    width: 260px;
+    margin: auto;
+    cursor: pointer;
+    animation: float 2s ease-in-out infinite;
+}
+
+.box-img {
+    width: 100%;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.click-text {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Mensaje */
+.message {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    width: 85%;
+    max-width: 500px;
+    margin: 20px auto;
+    opacity: 0;
+    transition: opacity 1s ease;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Fotos */
+.photos {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    opacity: 0;
+    transition: opacity 1.3s ease;
+    flex-wrap: wrap;
+}
+
+.photo {
+    width: 170px;
+    height: 170px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* VISIBILIDAD GARANTIZADA */
+#photos:not(.hidden) {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Corazones flotando */
+.hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Confetti */
+#confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width:100%;
+    height:100%;
+    pointer-events: none;
+}
+
+/* Animación flotante */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* 📱 RESPONSIVE PARA CELULAR */
+@media (max-width: 600px) {
+
+    .box {
+        width: 200px;
+    }
+
+    .click-text {
+        font-size: 16px;
+    }
+
+    .message {
+        width: 90%;
+        padding: 18px;
+        font-size: 15px;
+    }
+
+    /* Fotos más grandes en celular */
+    .photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .photos {
+        gap: 12px;
+    }
+}
+
+/* 📱 Extra pequeño (teléfonos muy pequeños) */
+@media (max-width: 400px) {
+    .photo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .box {
+        width: 170px;
+    }
+
+    .click-text {
+        font-size: 15px;
+    }
+
+    .message h1 {
+        font-size: 20px;
+    }
+
+    .message p {
+        font-size: 14px;
+    }
+}
